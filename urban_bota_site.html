@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Urban | Bota com Desconto</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --accent: #000;
+      --primary: #000;
+      --text: #333;
+      --secondary: #888;
+      --hover: #444;
+    }
+    * {box-sizing: border-box;}
+    html, body {height:100%;margin:0;padding:0;font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);}
+    body {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
+    header {width:100%;padding:16px 24px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;}
+    header .logo {font-size:28px;font-weight:900;letter-spacing:-0.03em;}
+    main {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px 20px;max-width:800px;width:100%;}
+    .carousel {position:relative;max-width:400px;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+    .carousel img.main-slide {width:100%;display:block;border-radius:12px;}
+    .thumbnails {display:flex;justify-content:center;gap:10px;margin-top:10px;}
+    .thumbnails img {width:60px;height:60px;object-fit:cover;border:2px solid transparent;border-radius:8px;cursor:pointer;transition:border 0.2s;}
+    .thumbnails img.active-thumb {border:2px solid var(--primary);}
+    .old-price {font-size:20px;color:var(--secondary);text-decoration:line-through;}
+    .price {font-weight:800;font-size:42px;color:var(--primary);letter-spacing:-0.02em;}
+    .currency {font-size:0.45em;vertical-align:top;margin-right:6px;color:var(--accent);}
+    .centavos {font-size:0.6em;vertical-align:top;margin-left:6px;}
+    .tagline {color:green;font-weight:600;}
+    .btn {padding:14px 28px;border-radius:8px;background:var(--primary);color:#fff;font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:background 0.2s;}
+    .btn:hover {background:var(--hover);}
+    .desc {font-size:16px;line-height:1.5;text-align:center;max-width:640px;}
+    .payments {display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;}
+    .methods {display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+    .methods span {padding:6px 12px;background:#f0f0f0;border-radius:6px;font-size:14px;}
+    .banks {display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;}
+    .bank-logo {padding:6px 12px;background:#f0f0f0;border-radius:6px;font-size:14px;font-weight:600;}
+    .reviews {margin-top:40px;width:100%;max-width:640px;}
+    .reviews h3 {text-align:center;font-size:20px;margin-bottom:20px;color:var(--accent);}
+    .review {background:#f9f9f9;padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:16px;}
+    .review strong {color:var(--accent);}
+    footer {margin-top:auto;padding:16px;font-size:14px;color:var(--secondary);opacity:0.8;text-align:center;}
+    @media (max-width:420px){.price{font-size:32px} header .logo{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">URBAN</div>
+  </header>
+  <main role="main">
+    <div class="carousel">
+      <img src="https://via.placeholder.com/400x400/000000/FFFFFF?text=Frente" alt="Bota frente" class="main-slide">
+    </div>
+    <div class="thumbnails">
+      <img src="https://via.placeholder.com/400x400/000000/FFFFFF?text=Frente" alt="Frente" class="active-thumb" onclick="changeSlide(0)">
+      <img src="https://via.placeholder.com/400x400/111111/FFFFFF?text=Lado" alt="Lado" onclick="changeSlide(1)">
+      <img src="https://via.placeholder.com/400x400/222222/FFFFFF?text=Costas" alt="Costas" onclick="changeSlide(2)">
+    </div>
+    <div class="old-price"><span class="currency">R$</span>159<span class="centavos">,99</span></div>
+    <div class="price"><span class="currency">R$</span>127<span class="centavos">,99</span></div>
+    <div class="tagline">Frete grátis para todo o Brasil</div>
+    <a href="#" class="btn">Comprar Agora</a>
+    <div class="desc">
+      A bota Urban foi desenvolvida para quem busca estilo e conforto em qualquer ocasião. Produzida com material resistente e sola antiderrapante, é perfeita tanto para o dia a dia quanto para momentos especiais.
+    </div>
+    <div class="payments">
+      <h3>Opções de pagamento</h3>
+      <div class="methods">
+        <span>Pix</span>
+        <span>Cartão de Crédito</span>
+        <span>Cartão de Débito</span>
+        <span>Boleto Bancário</span>
+      </div>
+      <div class="banks">
+        <div class="bank-logo">Nubank</div>
+        <div class="bank-logo">PicPay</div>
+        <div class="bank-logo">Santander</div>
+        <div class="bank-logo">Bradesco</div>
+        <div class="bank-logo">Mercado Pago</div>
+      </div>
+    </div>
+    <section class="reviews">
+      <h3>Avaliações de Clientes</h3>
+      <div class="review"><strong>Ana S.</strong> ⭐⭐⭐⭐⭐<br>“A bota é linda e super confortável! Uso todos os dias para trabalhar.”</div>
+      <div class="review"><strong>Marcos P.</strong> ⭐⭐⭐⭐☆<br>“Entrega rápida e produto de qualidade. Recomendo muito.”</div>
+      <div class="review"><strong>Juliana R.</strong> ⭐⭐⭐⭐⭐<br>“Comprei com desconto e valeu cada centavo, combina com tudo.”</div>
+    </section>
+  </main>
+  <footer>
+    © 2025 Urban. Todos os direitos reservados.
+  </footer>
+  <script>
+    const slides = [
+      "https://via.placeholder.com/400x400/000000/FFFFFF?text=Frente",
+      "https://via.placeholder.com/400x400/111111/FFFFFF?text=Lado",
+      "https://via.placeholder.com/400x400/222222/FFFFFF?text=Costas"
+    ];
+    const mainSlide = document.querySelector('.main-slide');
+    const thumbs = document.querySelectorAll('.thumbnails img');
+    function changeSlide(index) {
+      mainSlide.src = slides[index];
+      thumbs.forEach((thumb,i) => {
+        thumb.classList.toggl
